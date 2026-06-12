@@ -1,0 +1,322 @@
+.menu-section {
+  padding: 100px 0;
+  background-color: var(--bg-darker);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 5rem;
+  padding: 0 4%;
+}
+
+.section-tag {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+  padding: 0 6%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Estilo Glassmorphic Oscuro Premium con sutil resplandor interno */
+.menu-card {
+  background: linear-gradient(135deg, rgba(20, 20, 24, 0.5) 0%, rgba(10, 10, 12, 0.7) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 2.2rem;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3),
+    var(--shadow-diffuse);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover de tarjeta con iluminación glow naranja/dorado avanzada */
+.menu-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 170, 29, 0.45);
+  background: linear-gradient(135deg, rgba(28, 29, 36, 0.75) 0%, rgba(14, 15, 19, 0.85) 100%);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    inset 0 0 20px rgba(255, 170, 29, 0.08),
+    0 25px 55px rgba(0, 0, 0, 0.9),
+    0 0 30px var(--secondary-glow),
+    0 0 15px var(--primary-glow);
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(255, 170, 29, 0.02) 0%, rgba(241, 77, 28, 0.01) 50%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  transform: rotate(0deg);
+  transition: transform 15s linear, background 0.5s ease;
+  z-index: 1;
+}
+
+.menu-card:hover::before {
+  transform: rotate(180deg);
+  background: radial-gradient(circle at center, rgba(255, 170, 29, 0.08) 0%, rgba(241, 77, 28, 0.04) 50%, rgba(0, 0, 0, 0) 70%);
+}
+
+.card-img-container {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.card-img-placeholder {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6));
+  z-index: 2;
+  transition: var(--transition-smooth);
+}
+
+/* Gradiantes y resplandores específicos con imágenes reales para cada producto */
+.card-img-placeholder.burger-capital {
+  background-image: url('../assets/images/burger_mermelada_bacon.jpg');
+  box-shadow: 0 10px 25px rgba(229, 169, 59, 0.45);
+  transform: rotate(0deg);
+}
+
+.card-img-placeholder.burger-bacon {
+  background-image: url('../assets/images/burger_bacon.jpg');
+  box-shadow: 0 10px 25px rgba(241, 77, 28, 0.4);
+  transform: rotate(-3deg);
+}
+
+.card-img-placeholder.burger-mushrooms {
+  background-image: url('../assets/images/burger_mushrooms.jpg');
+  box-shadow: 0 10px 25px rgba(229, 169, 59, 0.35);
+  transform: rotate(4deg);
+}
+
+.card-img-placeholder.burger-buffalo {
+  background-image: url('../assets/images/burger_buffalo.jpg');
+  box-shadow: 0 10px 25px rgba(230, 48, 20, 0.4);
+  transform: rotate(-5deg);
+}
+
+.card-img-placeholder.canastas-birria {
+  background-image: url('../assets/images/canasta_birria.jpg');
+  box-shadow: 0 10px 25px rgba(229, 115, 59, 0.4);
+  transform: rotate(-3deg);
+}
+
+.card-img-placeholder.quesibirria {
+  background-image: url('../assets/images/quesibirria.jpg');
+  box-shadow: 0 10px 25px rgba(230, 70, 20, 0.4);
+  transform: rotate(3deg);
+}
+
+.card-img-placeholder.nachos-birria {
+  background-image: url('../assets/images/nachos_birria.jpg');
+  box-shadow: 0 10px 25px rgba(229, 169, 59, 0.4);
+  transform: rotate(5deg);
+}
+
+.card-img-placeholder.nachos-buffalo {
+  background-image: url('../assets/images/nachos_buffalo.jpg');
+  box-shadow: 0 10px 25px rgba(230, 70, 20, 0.35);
+  transform: rotate(-4deg);
+}
+
+/* Halo trasero de color */
+.card-img-container::before {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  z-index: 1;
+  filter: blur(14px);
+  transition: var(--transition-smooth);
+}
+
+.menu-card[data-id="la_capital_burger"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(255, 170, 29, 0.35) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="bacon_burger"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(241, 77, 28, 0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="mushrooms_burger"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(229, 169, 59, 0.25) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="pollo_buffalo"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(230, 48, 20, 0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="canastas_birria"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(229, 115, 59, 0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="quesibirria_capital"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(230, 70, 20, 0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="nachos_birria"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(229, 169, 59, 0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.menu-card[data-id="nachos_buffalo"] .card-img-container::before {
+  background: radial-gradient(circle, rgba(230, 70, 20, 0.25) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* Micro-interacciones de rotación al hacer hover */
+.menu-card:hover[data-id="la_capital_burger"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(12deg);
+}
+
+.menu-card:hover[data-id="bacon_burger"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(-12deg);
+}
+
+.menu-card:hover[data-id="mushrooms_burger"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(10deg);
+}
+
+.menu-card:hover[data-id="pollo_buffalo"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(-10deg);
+}
+
+.menu-card:hover[data-id="canastas_birria"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(-8deg);
+}
+
+.menu-card:hover[data-id="quesibirria_capital"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(8deg);
+}
+
+.menu-card:hover[data-id="nachos_birria"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(12deg);
+}
+
+.menu-card:hover[data-id="nachos_buffalo"] .card-img-placeholder {
+  transform: translateY(-8px) scale(1.08) rotate(-8deg);
+}
+
+.menu-card:hover .card-img-container::before {
+  transform: scale(1.4);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: left;
+}
+
+.card-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.card-description {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+  flex-grow: 1;
+  font-weight: 300;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1.2rem;
+}
+
+.card-price {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--secondary);
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(229, 169, 59, 0.25);
+}
+
+.add-to-cart-btn {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--text-light);
+  padding: 10px 22px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-smooth);
+}
+
+.add-to-cart-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 6px 18px var(--primary-glow);
+  transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,78 @@
+.history-section {
+  padding: 100px 0;
+  background-color: var(--bg-darker);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 6%;
+  gap: 5rem;
+  align-items: center;
+}
+
+.history-content {
+  text-align: left;
+}
+
+.history-p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 1.6rem;
+  font-weight: 300;
+}
+
+.feature-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.feature-badge {
+  background: rgba(15, 15, 17, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.03), var(--shadow-diffuse);
+  text-align: left;
+  transition: var(--transition-smooth);
+}
+
+.feature-badge:hover {
+  border-color: var(--secondary-glow);
+  transform: translateY(-6px);
+  background: rgba(25, 25, 29, 0.7);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.06),
+              0 20px 40px rgba(0, 0, 0, 0.85);
+}
+
+.badge-icon {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.feature-badge h4 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.feature-badge p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* 9. PIE DE PÁGINA (FOOTER) */

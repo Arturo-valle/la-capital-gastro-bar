@@ -1,0 +1,58 @@
+#custom-cursor {
+  width: 6px;
+  height: 6px;
+  background-color: var(--secondary);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  z-index: 999999;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: width 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              height 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              background-color 0.25s ease;
+}
+
+#cursor-glow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--secondary);
+  background: radial-gradient(circle, rgba(229, 169, 59, 0.18) 0%, rgba(230, 48, 20, 0.05) 50%, rgba(0,0,0,0) 100%);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+  z-index: 999998;
+  opacity: 0;
+  filter: blur(1px);
+  transition: width 0.35s cubic-bezier(0.25, 1.25, 0.5, 1.25),
+              height 0.35s cubic-bezier(0.25, 1.25, 0.5, 1.25),
+              border-color 0.35s ease,
+              background 0.35s ease;
+}
+
+#custom-cursor.hover {
+  width: 20px;
+  height: 20px;
+  background-color: var(--primary);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+#cursor-glow.hover {
+  width: 60px;
+  height: 60px;
+  border-color: var(--primary);
+  background: radial-gradient(circle, rgba(230, 48, 20, 0.3) 0%, rgba(229, 169, 59, 0.1) 60%, rgba(0,0,0,0) 100%);
+  filter: blur(0px);
+}
+
+/* Ocultar cursor nativo sólo en pantallas desktop no táctiles */
+@media (min-width: 1025px) {
+  body, a, button, .topping-btn, .menu-card, .size-btn, .qty-btn, .close-btn, .delete-item-btn {
+    cursor: none !important;
+  }
+}

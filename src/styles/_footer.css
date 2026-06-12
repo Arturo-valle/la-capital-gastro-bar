@@ -1,0 +1,102 @@
+#main-footer {
+  padding: 90px 0 40px;
+  background-color: var(--bg-dark);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 6% 3.5rem;
+  gap: 3rem;
+  text-align: left;
+}
+
+.footer-col.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.footer-col.brand .brand-logo-plate {
+  align-self: flex-start;
+}
+
+.footer-tagline {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.social-links a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.01);
+  transition: var(--transition-smooth);
+}
+
+.social-links a:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--secondary);
+  color: var(--secondary);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(229, 169, 59, 0.2);
+}
+
+.footer-col h4 {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer-list li,
+.footer-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 2.2rem 6% 0;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.awards-claim {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* 10. DRAWER DEL CARRITO LATERAL (GLASSMORPHIC ULTRA OSCURO) */

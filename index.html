@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Capital - Sports & Grill Gastro Bar</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Hamburguesas de autor de picaña y asado, costillas ahumadas a la leña, música en vivo y transmisiones deportivas en pantallas gigantes.">
+  
+  <!-- Google Fonts: Cinzel para títulos clásicos/elegantes, Outfit para cuerpo de texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Outfit:wght@300;400;500;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="/src/style.css">
+  
+  <style>
+
+    /* Efecto Flame Distortion en Cursor */
+    #cursor-glow {
+      filter: url(#flame-distortion) blur(0.5px) !important;
+      will-change: transform, filter;
+    }
+
+    /* Estilos para la Cartelera de Eventos */
+    .billboard-container {
+      margin-top: 60px;
+      padding: 40px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(15, 15, 17, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.05), 0 20px 45px rgba(0,0,0,0.6);
+      width: 100%;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .billboard-title {
+      font-family: var(--font-logo), 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 30px;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+    .billboard-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .billboard-tabs .tab-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-family: var(--font-body), 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      letter-spacing: 1.5px;
+      transition: all 0.4s cubic-bezier(0.25, 1, 0.25, 1);
+    }
+    .billboard-tabs .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-light);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    .billboard-tabs .tab-btn.active {
+      background: var(--primary);
+      color: var(--text-light);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px var(--primary-glow);
+    }
+    .event-panel {
+      display: flex;
+      gap: 50px;
+      align-items: center;
+    }
+    .event-image-placeholder {
+      flex: 0 0 42%;
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: 18px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.5s ease;
+    }
+    .event-image-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(0deg, rgba(10, 10, 12, 0.85) 0%, rgba(10, 10, 12, 0.2) 60%);
+      z-index: 1;
+    }
+    .event-image-placeholder.event-sports {
+      background-image: url('https://images.unsplash.com/photo-1540747737956-3787293ac287?q=80&w=800&auto=format&fit=crop');
+    }
+    .event-image-placeholder.event-shakira {
+      background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=800&auto=format&fit=crop');
+    }
+    .event-image-placeholder.event-rock {
+      background-image: url('https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?q=80&w=800&auto=format&fit=crop');
+    }
+    .event-details {
+      flex: 1;
+      text-align: left;
+    }
+    .event-date {
+      font-family: var(--font-body), sans-serif;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .event-name {
+      font-family: var(--font-logo), serif;
+      font-size: 2.3rem;
+      color: var(--text-light);
+      margin-bottom: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .event-desc {
+      font-family: var(--font-body), sans-serif;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 30px;
+      font-size: 1rem;
+      font-weight: 300;
+    }
+    .event-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* Estilos del Reproductor Virtual */
+    .rock-player-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .player-subtitle {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .virtual-player {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.03);
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .player-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .player-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+      transform: scale(1.1);
+    }
+    .player-btn.play-pause-btn {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      border-color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .player-btn.play-pause-btn:hover {
+      background: var(--primary-hover);
+      transform: scale(1.15);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+    .player-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      text-align: left;
+    }
+    .track-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-light);
+      letter-spacing: 0.5px;
+    }
+    .progress-bar-wrap {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      box-shadow: 0 0 8px var(--secondary-glow);
+      transition: width 0.3s ease;
+    }
+    .eq-visualizer-container {
+      width: 100%;
+      height: 90px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    #eq-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Animaciones Letra por Letra */
+    .char-span {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 993px) {
+      .live-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .billboard-container {
+        padding: 30px;
+      }
+      .event-panel {
+        flex-direction: column;
+        gap: 30px;
+      }
+      .event-image-placeholder {
+        flex: 0 0 100%;
+        aspect-ratio: 16/9;
+      }
+      .event-name {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor / Cursor de Rastro de Calor -->
+  <div id="custom-cursor"></div>
+  <div id="cursor-glow"></div>
+
+  <!-- Filtro SVG para distorsión flama de calor (Custom Heat Cursor) -->
+  <svg style="display: none;">
+    <defs>
+      <filter id="flame-distortion">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.08" numOctaves="3" result="noise" seed="0" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Cabecera / Navegación -->
+  <header id="main-header">
+    <div class="header-container">
+      <a href="#" class="logo brand-logo-plate">
+        <span class="logo-light">LA CAP<span class="flame-wrapper">I<span class="flame-dot"></span></span>TAL</span>
+        <span class="logo-sub">SPORTS & GRILL</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#hero" class="nav-link active">Inicio</a>
+        <a href="#menu" class="nav-link">La Carta</a>
+        <a href="#builder" class="nav-link">Grill Lab</a>
+        <a href="#live" class="nav-link">Sports Arena</a>
+        <a href="#events" class="nav-link">Cartelera</a>
+        <a href="#history" class="nav-link">Nuestra Fe</a>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="cart-toggle-btn" class="icon-btn" aria-label="Ver carrito">
+          <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cart-badge" class="badge">0</span>
+        </button>
+        <a href="#builder" class="cta-btn">ORDENAR ONLINE</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <section id="hero" class="hero-section">
+    <div class="hero-background"></div>
+    <div class="section-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Fuego, carne<br><span class="accent-text">y rock 'n' roll</span>.</h1>
+        <p class="hero-description">
+          En La Capital, el fuego de la parrilla no se apaga. Creadores de hamburguesas de autor con blends selectos de carne madurada, ribs ahumadas al bourbon y el ambiente deportivo más electrizante de la ciudad. Una experiencia premium para verdaderos fanáticos.
+        </p>
+        <div class="hero-actions">
+          <a href="#builder" class="primary-btn">Crea tu Masterpiece</a>
+          <a href="#menu" class="secondary-btn">Explorar la Carta</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Contenedor para la Hamburguesa 3D flotante con Three.js -->
+        <div id="hero-canvas-container">
+          <div class="steam-overlay"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span class="mouse-icon"><span class="wheel"></span></span>
+      <span class="scroll-text">Desliza para explorar</span>
+    </div>
+  </section>
+
+  <!-- Marquesinas Diagonales Deslizantes Infinitas -->
+  <div class="marquees-section">
+    <div class="marquee-track track-left">
+      <div class="marquee-content">
+        3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS • 3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS • 3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS
+      </div>
+      <div class="marquee-content">
+        3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS • 3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS • 3X2 EN CLÁSICAS • VIVÍ EL MUNDIAL EN LA CAPITAL • ROCK & LIVE SPORTS
+      </div>
+    </div>
+    <div class="marquee-track track-right">
+      <div class="marquee-content">
+        BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA • BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA • BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA
+      </div>
+      <div class="marquee-content">
+        BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA • BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA • BBQ BABY BACK RIBS • COCTELERÍA DE AUTOR • CERVEZA TIRADA HELADA
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de Menú Destacado -->
+  <section id="menu" class="menu-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Nuestras Joyas</span>
+        <h2 class="section-title">El Menú del Grill</h2>
+        <p class="section-subtitle">Carnes seleccionadas y recetas de autor cocinadas a fuego lento y brasa viva.</p>
+      </div>
+      
+      <div class="menu-grid">
+        <!-- Carta 1: La Capital Burger -->
+        <div class="menu-card" data-id="la_capital_burger">
+          <div class="card-img-container">
+            <div class="card-img-placeholder burger-capital"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">La Capital Burger</h3>
+            <p class="card-description">
+              Doble torta de carne de res premium seleccionada, queso Muenster fundido, nuestra mermelada de bacon artesanal y pepinillos crujientes en pan brioche sellado con mantequilla.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$490.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="la_capital_burger" data-name="La Capital Burger" data-price="490">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Carta 2: Bacon Burger -->
+        <div class="menu-card" data-id="bacon_burger">
+          <div class="card-img-container">
+            <div class="card-img-placeholder burger-bacon"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Bacon Burger</h3>
+            <p class="card-description">
+              Doble torta de carne de res premium al grill, bañada en nuestra salsa de queso artesanal, tiras de bacon extra crujiente y pepinillos en pan brioche artesanal.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$450.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="bacon_burger" data-name="Bacon Burger" data-price="450">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Carta 3: Champiñones Burger -->
+        <div class="menu-card" data-id="mushrooms_burger">
+          <div class="card-img-container">
+            <div class="card-img-placeholder burger-mushrooms"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Burger de Champiñones</h3>
+            <p class="card-description">
+              Doble torta de carne de res premium, champiñones frescos salteados a la mantequilla, salsa de queso fundido, lechuga hidropónica y rodajas de tomate fresco.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$420.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="mushrooms_burger" data-name="Burger de Champiñones" data-price="420">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta 4: Pollo Buffalo Burger -->
+        <div class="menu-card" data-id="pollo_buffalo">
+          <div class="card-img-container">
+            <div class="card-img-placeholder burger-buffalo"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Pollo Buffalo</h3>
+            <p class="card-description">
+              Filete de pechuga de pollo empanizado extra crujiente, bañado en salsa buffalo picante de la casa, aderezo blue cheese premium y lechuga fresca en pan brioche.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$420.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="pollo_buffalo" data-name="Pollo Buffalo" data-price="420">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta 5: Canastas de Birria -->
+        <div class="menu-card" data-id="canastas_birria">
+          <div class="card-img-container">
+            <div class="card-img-placeholder canastas-birria"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Canastas de Birria</h3>
+            <p class="card-description">
+              Canastas de tortilla de maíz crujiente rellenas de jugosa birria de res premium desmechada y queso fundido, decoradas con cebolla, cilantro y consomé para dipear.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$380.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="canastas_birria" data-name="Canastas de Birria" data-price="380">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta 6: Quesibirria La Capital -->
+        <div class="menu-card" data-id="quesibirria_capital">
+          <div class="card-img-container">
+            <div class="card-img-placeholder quesibirria"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Quesibirria La Capital</h3>
+            <p class="card-description">
+              Gran tortilla de harina dorada a la plancha rellena con nuestra famosa birria de res cocida a fuego lento y abundante queso mozzarella fundido, con cebolla y cilantro.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$360.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="quesibirria_capital" data-name="Quesibirria La Capital" data-price="360">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta 7: Nachos de Birria -->
+        <div class="menu-card" data-id="nachos_birria">
+          <div class="card-img-container">
+            <div class="card-img-placeholder nachos-birria"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Nachos de Birria</h3>
+            <p class="card-description">
+              Montaña de totopos de maíz crujientes de la casa bañados en salsa de queso fundido, frijoles refritos, nuestra deliciosa birria desmechada, cebolla y cilantro fresco.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$380.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="nachos_birria" data-name="Nachos de Birria" data-price="380">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta 8: Nachos Pollo Buffalo -->
+        <div class="menu-card" data-id="nachos_buffalo">
+          <div class="card-img-container">
+            <div class="card-img-placeholder nachos-buffalo"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Nachos Pollo Buffalo</h3>
+            <p class="card-description">
+              Totopos crujientes cubiertos con trozos de pollo crujiente bañados en salsa buffalo picante de la casa, aderezo ranch, queso fundido y cebollín fresco.
+            </p>
+            <div class="card-footer">
+              <span class="card-price">C$360.00</span>
+              <button class="add-to-cart-btn menu-add" data-id="nachos_buffalo" data-name="Nachos Pollo Buffalo" data-price="360">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección del Creador de Hamburguesa (Interactive Lab) -->
+  <section id="builder" class="builder-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Lab</span>
+        <h2 class="section-title">El Laboratorio del Burger Chef</h2>
+        <p class="section-subtitle">Conviértete en el creador. Escoge tu escala (Sencilla, Doble o Triple) y agrega ingredientes seleccionados para esculpir una hamburguesa premium a tu medida en 3D.</p>
+      </div>
+      
+      <div class="builder-grid">
+        <!-- Columna Izquierda: Visualización 3D -->
+        <div class="builder-visual">
+          <div class="canvas-glow-wrap">
+            <div id="builder-canvas-container">
+              <!-- Canvas de Three.js cargado dinámicamente -->
+            </div>
+            <div class="builder-instruction-overlay">
+              <p>Arrastra para girar la hamburguesa en 3D ↺</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Columna Derecha: Controles -->
+        <div class="builder-controls">
+          <div class="controls-panel glass-panel">
+            <!-- Paso 1: Tamaño / Escala -->
+            <div class="control-group">
+              <h3 class="step-title">1. Elige tu Escala</h3>
+              <div class="size-options">
+                <button class="size-btn" data-size="S">
+                  <span class="size-letter">S</span>
+                  <span class="size-desc">Sencilla (C$290)</span>
+                </button>
+                <button class="size-btn" data-size="M">
+                  <span class="size-letter">M</span>
+                  <span class="size-desc">Doble (C$360)</span>
+                </button>
+                <button class="size-btn active" data-size="L">
+                  <span class="size-letter">L</span>
+                  <span class="size-desc">Triple (C$430)</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Paso 2: Ingredientes -->
+            <div class="control-group">
+              <h3 class="step-title">2. Añade los Toppings</h3>
+              <div class="ingredients-grid">
+                <!-- Cheddar -->
+                <button class="topping-btn" data-topping="mozzarella">
+                  <div class="topping-icon mozzarella">🧀</div>
+                  <div class="topping-info">
+                    <span class="topping-name">Queso Cheddar Fundido</span>
+                    <span class="topping-price">+C$40</span>
+                  </div>
+                  <span class="topping-check"></span>
+                </button>
+                
+                <!-- Bacon -->
+                <button class="topping-btn" data-topping="pepperoni">
+                  <div class="topping-icon pepperoni">🥓</div>
+                  <div class="topping-info">
+                    <span class="topping-name">Tocino Crujiente</span>
+                    <span class="topping-price">+C$60</span>
+                  </div>
+                  <span class="topping-check"></span>
+                </button>
+                
+                <!-- Cebolla Caramelizada -->
+                <button class="topping-btn" data-topping="champiñones">
+                  <div class="topping-icon mushrooms">🧅</div>
+                  <div class="topping-info">
+                    <span class="topping-name">Cebolla Caramelizada</span>
+                    <span class="topping-price">+C$30</span>
+                  </div>
+                  <span class="topping-check"></span>
+                </button>
+                
+                <!-- Pepinillos -->
+                <button class="topping-btn" data-topping="jamón serrano">
+                  <div class="topping-icon serrano">🥒</div>
+                  <div class="topping-info">
+                    <span class="topping-name">Pepinillos</span>
+                    <span class="topping-price">+C$25</span>
+                  </div>
+                  <span class="topping-check"></span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Resumen y Acción -->
+            <div class="builder-summary">
+              <div class="price-row">
+                <span class="summary-label">Total estimado:</span>
+                <span id="builder-price-display" class="summary-price">C$430.00</span>
+              </div>
+              <button id="builder-add-to-cart" class="submit-order-btn">
+                <span>PREPARAR ORDEN</span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Live Sports & Rock Music -->
+  <section id="live" class="live-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Sport & Rock Bar</span>
+        <h2 class="section-title">Sports Arena & Live Music</h2>
+        <p class="section-subtitle">El templo donde la adrenalina del estadio se encuentra con los clásicos del rock en vivo.</p>
+      </div>
+
+      <div class="live-grid">
+        <!-- Tarjeta Deportes -->
+        <div class="live-card glass-panel">
+          <div class="live-card-badge">LIVE TRANSMISSIONS</div>
+          <div class="live-card-body">
+            <h3>Viví el Deporte al Límite</h3>
+            <p>
+              Pantallas gigantes de 85" con resolución 4K y sistema de sonido Dolby Atmos envolvente. Transmitimos en vivo la Champions League, la Copa Libertadores, la NFL y el Mundial de la FIFA en un ambiente cargado de pasión. ¡La grada de la ciudad está aquí!
+            </p>
+            <div class="live-info-footer">
+              <span class="stadium-pill">🏟️ Pantallas 4K</span>
+              <span class="stadium-pill">⚽ Todos los Partidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Música en Vivo -->
+        <div class="live-card glass-panel">
+          <div class="live-card-badge">ROCK & TRIBUTOS</div>
+          <div class="live-card-body">
+            <h3>El Sonido de la Brasa</h3>
+            <p>
+              Cada viernes y sábado por la noche, nuestro escenario cobra vida con tributos a las bandas más grandes de la historia: Queen, AC/DC, Soda Stereo y Red Hot Chili Peppers. Ven por las hamburguesas, quédate por los riffs y el ambiente más enérgico.
+            </p>
+            <div class="live-info-footer">
+              <span class="stadium-pill">🎸 Bandas en Vivo</span>
+              <span class="stadium-pill">🍻 Pintas & Riffs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Reproductor de Rock Virtual con Ecualizador -->
+        <div class="live-card glass-panel rock-player-panel">
+          <div class="live-card-badge">LIVE PLAYER & EQ</div>
+          <div class="live-card-body">
+            <h3>La Capital Rock Player</h3>
+            <p class="player-subtitle">Escuchá los riffs del tributo en vivo</p>
+            
+            <div class="virtual-player">
+              <div class="player-controls">
+                <button class="player-btn prev-track" aria-label="Anterior Track">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+                </button>
+                <button class="player-btn play-pause-btn" aria-label="Reproducir / Pausar">
+                  <span class="play-icon">▶</span>
+                  <span class="pause-icon" style="display: none;">❚❚</span>
+                </button>
+                <button class="player-btn next-track" aria-label="Siguiente Track">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                </button>
+              </div>
+              <div class="player-info">
+                <span class="track-title">Legato - De Música Ligera</span>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" style="width: 35%;"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="eq-visualizer-container">
+              <canvas id="eq-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartelera Interactiva de Eventos -->
+      <div class="billboard-container glass-panel">
+        <h3 class="billboard-title">Esta Semana en La Capital</h3>
+        <div class="billboard-tabs">
+          <button class="tab-btn active" data-event="jueves">JUEVES DE SPORTS</button>
+          <button class="tab-btn" data-event="viernes">VIERNES DE TRIBUTO</button>
+          <button class="tab-btn" data-event="sabado">SÁBADO DE ROCK</button>
+        </div>
+        
+        <div class="billboard-content">
+          <!-- Evento Jueves -->
+          <div class="event-panel active-panel" id="event-jueves">
+            <div class="event-image-placeholder event-sports"></div>
+            <div class="event-details">
+              <span class="event-date">Jueves • Desde las 6:00 PM</span>
+              <h4 class="event-name">NFL & Wings Night</h4>
+              <p class="event-desc">El fin de semana comienza los jueves. Disfruta del Thursday Night Football en nuestras pantallas gigantes de 85" con sistema de sonido Dolby Atmos. ¡Promoción especial de alitas a 2x1 y baldes de cerveza nacional helada durante todo el partido!</p>
+              <div class="event-actions">
+                <button class="primary-btn event-rsvp-btn" data-event="NFL & Wings">Reservar Mesa</button>
+                <button class="secondary-btn event-remind-btn" data-event="NFL & Wings">Recordar Evento</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Evento Viernes -->
+          <div class="event-panel" id="event-viernes" style="display: none;">
+            <div class="event-image-placeholder event-shakira"></div>
+            <div class="event-details">
+              <span class="event-date">Viernes • 8:00 PM</span>
+              <h4 class="event-name">Tributo a Shakira por Legato</h4>
+              <p class="event-desc">¡Una noche imperdible con los mejores éxitos de la reina del pop latino! La banda Legato interpretará en vivo un repertorio especial desde "Pies Descalzos" y "¿Dónde están los ladrones?" hasta sus últimos hits mundiales, con arreglos de rock/pop potentes y directo enérgico.</p>
+              <div class="event-actions">
+                <button class="primary-btn event-rsvp-btn" data-event="Tributo a Shakira">Reservar Mesa</button>
+                <button class="secondary-btn event-remind-btn" data-event="Tributo a Shakira">Recordar Evento</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Evento Sábado -->
+          <div class="event-panel" id="event-sabado" style="display: none;">
+            <div class="event-image-placeholder event-rock"></div>
+            <div class="event-details">
+              <span class="event-date">Sábado • 9:00 PM</span>
+              <h4 class="event-name">Noche de Rock: Clásicos en Vivo</h4>
+              <p class="event-desc">El escenario de La Capital vibra con los riffs más potentes. Nuestra banda de la casa interpretará los himnos legendarios de Soda Stereo, Queen, AC/DC, y Red Hot Chili Peppers. Ven a disfrutar de la mejor música con unas cervezas artesanales bien frías y nuestras costillas BBQ.</p>
+              <div class="event-actions">
+                <button class="primary-btn event-rsvp-btn" data-event="Noche de Rock">Reservar Mesa</button>
+                <button class="secondary-btn event-remind-btn" data-event="Noche de Rock">Recordar Evento</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Cartelera de Eventos (Shows en vivo) -->
+  <section id="events" class="events-section">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-tag">Cartelera</span>
+        <h2 class="section-title">Próximos Shows en Vivo</h2>
+        <p class="section-subtitle">El escenario de La Capital vibra cada fin de semana. Reserva tu mesa y vive una noche de riffs brutales y hamburguesas legendarias.</p>
+      </div>
+      
+      <div class="events-grid">
+        <!-- Evento 1 -->
+        <div class="event-card glass-panel">
+          <div class="event-date">
+            <span class="event-day">12</span>
+            <span class="event-month">JUN</span>
+          </div>
+          <div class="event-details">
+            <span class="event-tag-live">TRIBUTO ROCK</span>
+            <h3 class="event-title">Soda Stereo por "El Rito"</h3>
+            <p class="event-info">🕒 20:00 PM | 📍 Escenario Central</p>
+          </div>
+          <div class="event-action">
+            <a href="https://wa.me/50583959307?text=Hola,%20quiero%20reservar%20para%20el%20Tributo%20a%20Soda%20Stereo" class="event-btn" target="_blank">RESERVAR MESA</a>
+          </div>
+        </div>
+        
+        <!-- Evento 2 -->
+        <div class="event-card glass-panel">
+          <div class="event-date">
+            <span class="event-day">19</span>
+            <span class="event-month">JUN</span>
+          </div>
+          <div class="event-details">
+            <span class="event-tag-live">CLASSIC METAL</span>
+            <h3 class="event-title">AC/DC - Live High Voltage</h3>
+            <p class="event-info">🕒 21:00 PM | 📍 Escenario Central</p>
+          </div>
+          <div class="event-action">
+            <a href="https://wa.me/50583959307?text=Hola,%20quiero%20reservar%20para%20el%20Tributo%20a%20ACDC" class="event-btn" target="_blank">RESERVAR MESA</a>
+          </div>
+        </div>
+        
+        <!-- Evento 3 -->
+        <div class="event-card glass-panel">
+          <div class="event-date">
+            <span class="event-day">26</span>
+            <span class="event-month">JUN</span>
+          </div>
+          <div class="event-details">
+            <span class="event-tag-live">GRUNGE NIGHT</span>
+            <h3 class="event-title">Nirvana & Pearl Jam - Tributo</h3>
+            <p class="event-info">🕒 21:00 PM | 📍 Escenario Central</p>
+          </div>
+          <div class="event-action">
+            <a href="https://wa.me/50583959307?text=Hola,%20quiero%20reservar%20para%20la%20Noche%20Grunge" class="event-btn" target="_blank">RESERVAR MESA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Historia e Ingredientes -->
+  <section id="history" class="history-section">
+    <div class="section-container">
+      <div class="history-grid">
+        <div class="history-content">
+          <span class="section-tag">Nuestra Fe</span>
+          <h2 class="section-title">El Culto al Blend y a la Brasa de Encina</h2>
+          <p class="history-p">
+            Nuestros medallones de carne no se compran hechos; se muelen a diario en nuestra cocina. Con una fórmula secreta que fusiona picaña premium y asado de tira de libre pastoreo, garantizamos un sabor robusto, jugosidad máxima y una textura insuperable en cada hamburguesa.
+          </p>
+          <p class="history-p">
+            El fuego es nuestro guía espiritual. Cocinamos a la brasa viva sobre carbón y leña de encina a temperaturas extremas para sellar los jugos, logrando esa inconfundible costra caramelizada exterior ("reacción de Maillard") y un perfil ahumado inigualable.
+          </p>
+          <p class="history-p">
+            La Capital no es solo comida, es un ritual. Combina tu hamburguesa o tus costillares ahumados con nuestra torre de grifos de cerveza artesanal helada y coctelería premium de bar deportivo americano diseñada por expertos mixólogos.
+          </p>
+        </div>
+        <div class="history-images">
+          <div class="feature-badges-grid">
+            <div class="feature-badge glass-panel">
+              <div class="badge-icon flame">🔥</div>
+              <h4>Brasa Viva & Humo</h4>
+              <p>Carbón y leña de encina para un toque ahumado perfecto.</p>
+            </div>
+            <div class="feature-badge glass-panel">
+              <div class="badge-icon leaf">🥩</div>
+              <h4>Blend de Autor</h4>
+              <p>Picaña y asado de pastoreo de origen certificado molido a diario.</p>
+            </div>
+            <div class="feature-badge glass-panel">
+              <div class="badge-icon award">🍺</div>
+              <h4>Grifos de Cerveza</h4>
+              <p>Torres de cerveza tirada helada de estilos artesanales selectos.</p>
+            </div>
+            <div class="feature-badge glass-panel">
+              <div class="badge-icon cup">🎸</div>
+              <h4>Sports & Rock</h4>
+              <p>Partidos en pantallas gigantes y bandas en vivo los fines de semana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / El Último Bocado -->
+  <footer id="main-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-col brand">
+          <a href="#" class="logo brand-logo-plate">
+            <span class="logo-light">LA CAP<span class="flame-wrapper">I<span class="flame-dot"></span></span>TAL</span>
+            <span class="logo-sub">SPORTS & GRILL</span>
+          </a>
+          <p class="footer-tagline">El equilibrio perfecto entre el fuego de la parrilla, el rock y el deporte.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Horarios de Atención</h4>
+          <ul class="footer-list">
+            <li>Lunes a Jueves: 12:00 - 23:00</li>
+            <li>Viernes y Sábado: 12:00 - 01:00</li>
+            <li>Domingo: 12:00 - 22:00</li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Ubicación</h4>
+          <p class="footer-text">
+            Km 7.5 Carretera Sur, Plaza La Fe,<br>
+            Módulo A4, Managua, Nicaragua
+          </p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p class="footer-text">
+            <strong>WhatsApp:</strong> (+505) 8395 9307<br>
+            <strong>Email:</strong> contacto@lacapitalgb.com
+          </p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 La Capital Sports & Grill. Todos los derechos reservados.</p>
+        <p class="awards-claim">Hecho con pasión e interactividad 3D.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Drawer / Panel Lateral del Carrito -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="drawer-content glass-panel">
+      <div class="drawer-header">
+        <h3>Tu Orden</h3>
+        <button id="cart-close-btn" class="close-btn" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      
+      <div class="drawer-body">
+        <div id="cart-items-container">
+          <!-- Elementos del carrito cargados dinámicamente -->
+          <div class="cart-empty-message">
+            <p>Tu carrito está vacío.</p>
+            <p class="sub">¡Prueba a crear tu propia hamburguesa en nuestro Laboratorio!</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>Subtotal:</span>
+          <span id="cart-subtotal-display">C$0.00</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          CONFIRMAR PEDIDO
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+.hero-section {
+  min-height: 100vh;
+  background: radial-gradient(circle at 75% 35%, hsl(240, 12%, 8%) 0%, var(--bg-dark) 75%);
+  position: relative;
+  overflow: hidden;
+  padding-top: 90px;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 12, 0) 70%, var(--bg-dark) 100%);
+  z-index: 1;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(229, 169, 59, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.8;
+}
+
+.hero-content {
+  z-index: 2;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: 4.2rem;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+.hero-title .accent-text {
+  color: transparent;
+  background: linear-gradient(135deg, var(--secondary) 20%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 35px rgba(229, 169, 59, 0.15);
+  display: inline-block;
+}
+
+.hero-description {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 2.8rem;
+  max-width: 580px;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 34px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid var(--primary);
+  box-shadow: 0 5px 20px var(--primary-glow);
+}
+
+.primary-btn:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  box-shadow: 0 8px 25px var(--primary-glow);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.01);
+  color: var(--text-light);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px) scale(1.02);
+}
+
+.hero-visual {
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+#hero-canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#hero-canvas-container canvas {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 169, 59, 0.12) 0%, rgba(230, 48, 20, 0.03) 60%, rgba(0,0,0,0) 80%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 1;
+  animation: floatSlow 6s ease-in-out infinite alternate;
+}
+
+.steam-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Indicador de Scroll */
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.5;
+  z-index: 5;
+  transition: var(--transition-fast);
+}
+
+.scroll-indicator:hover {
+  opacity: 0.9;
+}
+
+.mouse-icon {
+  width: 20px;
+  height: 32px;
+  border: 2px solid var(--text-light);
+  border-radius: 12px;
+  position: relative;
+  display: block;
+}
+
+.wheel {
+  width: 4px;
+  height: 8px;
+  background-color: var(--secondary);
+  border-radius: 2px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheel 1.5s ease-in-out infinite;
+}
+
+.scroll-text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+}
+
+@keyframes scrollWheel {
+  0% { top: 6px; opacity: 1; height: 6px; }
+  50% { top: 14px; opacity: 0.3; height: 10px; }
+  100% { top: 6px; opacity: 1; height: 6px; }
+}
+
+@keyframes floatSlow {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(15px, 20px) scale(1.08); }
+}
+
+/* 4. MARQUESINAS DIAGONALES DESLIZANTES INFINITAS (PERSPECTIVA 3D) */

@@ -1,0 +1,157 @@
+/* src/styles/_loader.css */
+
+.preloader-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100svh;
+  background-color: #040506; /* Negro ultra profundo */
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1),
+              visibility 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader-wrap.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Efecto de quemado para la transición de salida del preloader */
+.preloader-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 30%, #f14d1c 70%, #000 100%);
+  opacity: 0;
+  mix-blend-mode: color-dodge;
+  pointer-events: none;
+  transition: opacity 0.5s ease-out;
+}
+
+.preloader-wrap.burning::after {
+  opacity: 1;
+  animation: burnAway 0.8s forwards;
+}
+
+@keyframes burnAway {
+  0% { transform: scale(1); filter: blur(0px); }
+  100% { transform: scale(1.5); filter: blur(20px); opacity: 0; }
+}
+
+.loader-logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  transform: scale(1.15);
+}
+
+/* Logo animado del preloader */
+.loader-logo-plate {
+  background: linear-gradient(135deg, hsl(25, 45%, 9%) 0%, hsl(20, 35%, 4%) 100%);
+  padding: 24px 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(230, 170, 37, 0.2);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.95),
+              0 10px 30px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.loader-logo-light {
+  font-family: var(--font-logo);
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: var(--text-light);
+  line-height: 1.1;
+  position: relative;
+}
+
+.loader-logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--secondary);
+  margin-top: 6px;
+}
+
+/* Llama animada de preloader */
+.loader-flame-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.loader-flame-dot {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 14px;
+  background: var(--primary);
+  border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%;
+  box-shadow: 0 0 10px var(--primary),
+              0 -3px 12px var(--secondary);
+  animation: loaderFlameWiggle 0.8s ease-in-out infinite alternate,
+             loaderFlameFlicker 0.12s ease-in-out infinite alternate;
+}
+
+@keyframes loaderFlameWiggle {
+  0% { transform: translateX(-50%) rotate(-6deg) scaleY(0.9); }
+  100% { transform: translateX(-50%) rotate(6deg) scaleY(1.35); }
+}
+
+@keyframes loaderFlameFlicker {
+  0% {
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary), 0 -2px 6px var(--secondary);
+  }
+  100% {
+    background: var(--secondary);
+    box-shadow: 0 0 14px var(--secondary), 0 -4px 12px var(--primary);
+  }
+}
+
+/* Barra de progreso de brasa */
+.progress-bar-container {
+  width: 280px;
+  max-width: 80%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.progress-bar-ember {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e02308 0%, #f14d1c 60%, #e6aa25 100%);
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(241, 77, 28, 0.85),
+              0 0 4px rgba(230, 170, 37, 0.5);
+  transition: width 0.4s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.loader-percentage {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  letter-spacing: 2px;
+}

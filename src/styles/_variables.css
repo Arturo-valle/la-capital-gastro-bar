@@ -1,0 +1,44 @@
+/* src/styles/_variables.css */
+
+:root {
+  /* Paleta de Colores HSL Premium - Carbón profundo, Dorados ámbar y fuego */
+  --bg-dark: hsl(220, 15%, 5%);             /* Carbón profundo premium (#0b0c0e) */
+  --bg-darker: hsl(220, 15%, 2%);           /* Negro carbón ultra profundo (#040506) */
+  --bg-card: hsl(220, 12%, 6%);             /* Fondo tarjeta carbón */
+  --bg-glass: rgba(11, 12, 14, 0.65);       /* Base traslúcida glassmorphic */
+  --bg-glass-hover: rgba(22, 24, 28, 0.8);  /* Vidrio más brillante en hover */
+  
+  --text-light: hsl(35, 30%, 96%);          /* Crema suave premium (#faf8f5) */
+  --text-muted: hsl(220, 8%, 65%);          /* Gris humo carbón */
+  
+  --primary: hsl(15, 90%, 52%);             /* Rojo fuego/brasa activa (#f14d1c) */
+  --primary-hover: hsl(15, 100%, 58%);      /* Brasa viva hover (#ff5d28) */
+  --primary-glow: rgba(241, 77, 28, 0.45);  /* Resplandor brasa */
+  
+  --secondary: hsl(38, 90%, 55%);           /* Dorado ámbar premium (#e6aa25) */
+  --secondary-hover: hsl(38, 100%, 62%);     /* Dorado ámbar brillante (#ffc43d) */
+  --secondary-glow: rgba(230, 170, 37, 0.35);/* Resplandor dorado/ámbar */
+  
+  --amber-glow: rgba(255, 145, 0, 0.45);     /* Glow ámbar cálido de fuego */
+  --gold-glow: rgba(255, 215, 0, 0.35);      /* Glow dorado premium */
+  
+  --border-subtle: rgba(255, 255, 255, 0.05); /* Borde de vidrio premium sutil */
+  --border-glow: rgba(230, 170, 37, 0.25);     /* Borde resaltado dorado/ámbar */
+  
+  /* Gradientes Premium de Brasa y Carbón */
+  --grad-ember: linear-gradient(135deg, hsl(15, 90%, 52%) 0%, hsl(38, 90%, 55%) 100%);
+  --grad-brasa: linear-gradient(135deg, hsl(10, 95%, 45%) 0%, hsl(18, 90%, 50%) 50%, hsl(38, 100%, 58%) 100%);
+  --grad-dark: linear-gradient(135deg, hsl(220, 15%, 8%) 0%, hsl(220, 15%, 2%) 100%);
+  --grad-gold-metallic: linear-gradient(135deg, hsl(38, 90%, 55%) 0%, hsl(45, 100%, 72%) 50%, hsl(35, 90%, 42%) 100%);
+  
+  /* Fuentes */
+  --font-logo: 'Cinzel', serif;
+  --font-title: 'Oswald', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Transiciones y Sombras */
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-diffuse: 0 15px 35px rgba(0, 0, 0, 0.85);
+  --shadow-glow: 0 0 25px var(--secondary-glow);
+}

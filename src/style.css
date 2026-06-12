@@ -1,0 +1,61 @@
+/* style.css - Punto de entrada de estilos */
+
+/* Importaciones de módulos CSS (deben ir primero) */
+@import './styles/_variables.css';
+@import './styles/_loader.css';
+@import './styles/_header.css';
+@import './styles/_hero.css';
+@import './styles/_marquee.css';
+@import './styles/_menu.css';
+@import './styles/_builder.css';
+@import './styles/_live.css';
+@import './styles/_events.css';
+@import './styles/_history.css';
+@import './styles/_footer.css';
+@import './styles/_cart.css';
+@import './styles/_toast.css';
+@import './styles/_cursor.css';
+@import './styles/_responsive.css';
+
+/* Restablecimiento base y estilos globales */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--bg-dark);
+}
+
+/* Barras de desplazamiento premium */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+a, button {
+  font-family: inherit;
+  color: inherit;
+  text-decoration: none;
+}

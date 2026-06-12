@@ -1,0 +1,159 @@
+{
+  "hero": {
+    "brandName": "La Capital Gastro Bar",
+    "slogan": "Donde el fuego de la parrilla y la pasión deportiva se encuentran",
+    "description": "El templo definitivo en Managua para los amantes del buen comer, el deporte en vivo y la música con alma. Déjate seducir por el aroma de nuestra parrilla al carbón, nuestras monumentales hamburguesas gourmet de autor y un ambiente electrizante diseñado para disfrutar entre amigos."
+  },
+  "menu": {
+    "title": "Nuestras Especialidades Gourmet",
+    "subtitle": "Ingredientes premium seleccionados y el inconfundible sabor de las brasas",
+    "items": [
+      {
+        "id": "la_capital_champiñones",
+        "category": "burgers",
+        "name": "La Capital / Champiñones",
+        "description": "Una imponente torta de carne premium seleccionada, coronada con sedoso queso cheddar fundido, champiñones frescos salteados al ajillo con un toque secreto y una lluvia de cebolla crujiente que aporta el contraste de textura perfecto.",
+        "price": 390,
+        "priceFormatted": "C$390"
+      },
+      {
+        "id": "spicy_capital",
+        "category": "burgers",
+        "name": "Spicy Capital",
+        "description": "Para los que buscan emociones intensas. Jugosa torta de carne de res premium acompañada de crujientes jalapeño poppers incorporados, lechuga fresca, rodajas de tomate y bañada en nuestra salsa spicy especial de la casa.",
+        "price": 360,
+        "priceFormatted": "C$360"
+      },
+      {
+        "id": "bacon_burger",
+        "category": "burgers",
+        "name": "Bacon Burger",
+        "description": "El paraíso del tocino. Doble porción de tocino crujiente ahumado a la perfección, nuestra salsa BBQ artesanal elaborada a fuego lento y cebolla caramelizada, sobre una jugosa torta de carne de res premium.",
+        "price": 350,
+        "priceFormatted": "C$350"
+      },
+      {
+        "id": "nachos_la_capital",
+        "category": "entradas",
+        "name": "Nachos La Capital",
+        "description": "Una colosal montaña de totopos crujientes bañados en suntuosa salsa de queso cheddar caliente, acompañados con jalapeños, guacamole fresco de la casa, frijoles sazonados y nuestra icónica carne de arrachera picada al carbón.",
+        "price": 450,
+        "priceFormatted": "C$450"
+      },
+      {
+        "id": "canasta_de_pollo",
+        "category": "entradas",
+        "name": "Canasta de Pollo",
+        "description": "Crujientes canastitas de masa frita artesanal rellenas generosamente con jugoso pollo desmenuzado, bañadas en nuestra vibrante salsa buffalo picante y suavizadas con un toque premium de crema agria.",
+        "price": 240,
+        "priceFormatted": "C$240"
+      },
+      {
+        "id": "jalapeno_poppers",
+        "category": "entradas",
+        "name": "Jalapeño Poppers",
+        "description": "Chiles jalapeños seleccionados, rellenos de una suave mezcla de queso crema y trocitos de tocino crujiente, empanizados de forma artesanal y fritos hasta alcanzar el dorado ideal.",
+        "price": 200,
+        "priceFormatted": "C$200"
+      },
+      {
+        "id": "rib_eye_steak",
+        "category": "cortes",
+        "name": "Rib Eye",
+        "description": "Exquisito corte de carne premium importada con un marmoleo excepcional, asado a la parrilla sobre brasas de carbón para garantizar una suavidad y jugosidad inigualables.",
+        "price": null,
+        "priceFormatted": "Al Peso"
+      },
+      {
+        "id": "new_york_steak",
+        "category": "cortes",
+        "name": "New York Steak",
+        "description": "Un clásico corte magro y de sabor intenso, sellado a fuego alto sobre nuestras brasas de carbón para retener todos sus jugos naturales.",
+        "price": null,
+        "priceFormatted": "Al Peso"
+      },
+      {
+        "id": "arrachera_grill",
+        "category": "cortes",
+        "name": "Arrachera",
+        "description": "Corte de entraña sumamente tierno y marinado en nuestra receta secreta, asado al carbón y servido en su punto ideal para compartir.",
+        "price": null,
+        "priceFormatted": "Al Peso"
+      }
+    ]
+  },
+  "interactiveLab": {
+    "title": "El Laboratorio del Burger Chef",
+    "instructions": "Conviértete en el maestro creador. Escoge tu escala ideal (Sencilla, Doble o Monstruosa) y añade toppings premium seleccionados para esculpir una hamburguesa artesanal a tu medida en 3D.",
+    "sizes": [
+      {
+        "id": "S",
+        "name": "Sencilla",
+        "description": "1 Torta de Carne (150g)"
+      },
+      {
+        "id": "M",
+        "name": "Doble",
+        "description": "2 Tortas de Carne (300g)"
+      },
+      {
+        "id": "L",
+        "name": "Monstruosa",
+        "description": "3 Tortas de Carne (450g)"
+      }
+    ],
+    "ingredients": [
+      {
+        "id": "mozzarella",
+        "name": "Queso Cheddar Fundido",
+        "price": 50,
+        "priceFormatted": "C$50"
+      },
+      {
+        "id": "pepperoni",
+        "name": "Tocino Ahumado al Maple",
+        "price": 80,
+        "priceFormatted": "C$80"
+      },
+      {
+        "id": "mushrooms",
+        "name": "Champiñones Salteados al Ajillo",
+        "price": 65,
+        "priceFormatted": "C$65"
+      },
+      {
+        "id": "serrano",
+        "name": "Jalapeños Asados al Carbón",
+        "price": 40,
+        "priceFormatted": "C$40"
+      }
+    ]
+  },
+  "history": {
+    "title": "Nuestra Filosofía: El Culto a la Brasa",
+    "paragraphs": [
+      "En La Capital Gastro Bar no solo servimos comida, rendimos culto al fuego. Nos especializamos en los cortes de carne premium más codiciados —Rib Eye, New York Steak y Arrachera—, asados con carbón seleccionado para lograr un sellado espectacular, conservar los jugos y otorgar un aroma ahumado irresistible en cada bocado.",
+      "Aquí la pasión por el deporte y el buen ambiente se viven en alta definición. Disfruta de la emoción de cada jugada con nuestras transmisiones de partidos en vivo en pantallas gigantes y sonido envolvente. Además, los fines de semana nuestro escenario vibra con eventos de música en vivo, incluyendo tributos exclusivos a Shakira y grandes leyendas del pop y rock.",
+      "Diseñado con un ambiente acogedor, moderno y casual, La Capital Gastro Bar es el lugar perfecto en Managua para reunirte con amigos, compartir tablas abundantes, brindar con cervezas heladas y celebrar momentos inolvidables."
+    ]
+  },
+  "footer": {
+    "hoursTitle": "Horarios de Atención",
+    "hours": [
+      "Lunes a Jueves: 12:00 - 23:00",
+      "Viernes y Sábado: 12:00 - 01:00",
+      "Domingo: 12:00 - 22:00"
+    ],
+    "addressTitle": "Ubicación",
+    "address": "Plaza La Fe, km 7.5 Carretera Sur, Managua, Nicaragua",
+    "contactTitle": "Contacto & Reservaciones",
+    "phone": "WhatsApp: (+505) 8395 9307",
+    "email": "contacto@lacapitalgb.com",
+    "social": {
+      "instagram": "@lacapitalgastrobar",
+      "instagramUrl": "https://instagram.com/lacapitalgastrobar",
+      "facebook": "La Capital Gastro Bar",
+      "facebookUrl": "https://facebook.com/LaCapitalGastroBar"
+    }
+  }
+}
